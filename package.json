@@ -1,0 +1,16 @@
+{
+  "name": "aquvex-business-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AQUVEX Business Manager Android test build",
+  "scripts": {
+    "build:android": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/core": "6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1"
+  }
+}
