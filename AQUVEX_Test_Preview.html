@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b3b">
+<title>AQUVEX Business</title>
+<style>
+:root{--navy:#071b3b;--blue:#123d75;--aqua:#65d5e8;--gold:#d9b45b;--bg:#f3f6fb;--ink:#17243a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;padding:22px 18px 18px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:45px;height:45px;border:1.5px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:18px}
+h1{font-size:21px;letter-spacing:2px;margin:0}header small{color:#d7e8f5}.sub{margin-top:14px;font-size:13px;color:#d7e8f5}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.section{display:none}.section.active{display:block}
+h2{font-size:18px;margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{background:white;border:1px solid #e4eaf2;border-radius:15px;padding:15px;box-shadow:0 3px 12px #102c5010}
+.metric{font-size:24px;font-weight:750;color:var(--navy);margin-top:7px}.muted{color:#728096;font-size:12px}.gold{color:#a47a20}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--navy);color:white;font-weight:650}.btn.alt{background:#fff;color:var(--navy);border:1px solid #d6dfeb}
+label{display:block;font-size:12px;color:#66758a;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #d6dfeb;border-radius:10px;background:white;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list{margin-top:12px}.item{background:white;border:1px solid #e4eaf2;border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;gap:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#6b7890;font-size:10px;display:grid;gap:4px;justify-items:center;padding:4px}nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--blue);font-weight:800}
+.notice{background:#fff8e7;border:1px solid #f0dfb7;color:#6f571f;padding:11px;border-radius:12px;font-size:12px;margin:12px 0}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">A+V</div><div><h1>AQUVEX</h1><small>PURE WATER • BUSINESS MANAGER</small></div></div><div class="sub">Admin Test Preview · Blue & Gold Edition</div></header>
+<main>
+<section id="home" class="section active"><h2>Dashboard</h2><div class="grid">
+<div class="card"><div class="muted">Today's Sales</div><div class="metric" id="salesMetric">₹0</div></div>
+<div class="card"><div class="muted">Orders</div><div class="metric" id="ordersMetric">0</div></div>
+<div class="card"><div class="muted">Outstanding</div><div class="metric">₹0</div></div>
+<div class="card"><div class="muted">Vehicles</div><div class="metric">2</div></div></div>
+<div class="notice">Test version: entries are saved only in this browser on this device. Cloud sync, staff accounts and real invoice/PDF printing are not connected yet.</div>
+<h2>Quick Actions</h2><div class="actions"><button class="btn" onclick="show('sales')">＋ New Sale</button><button class="btn alt" onclick="show('customers')">＋ Customer</button></div>
+<div class="card"><b class="gold">AQUVEX</b><p class="muted">Essense of purity · 100% Nature</p><p class="muted">Admin mobile test workspace</p></div>
+</section>
+<section id="customers" class="section"><h2>Customers</h2><label>Customer name</label><input id="custName" placeholder="Enter customer name"><label>Phone number</label><input id="custPhone" inputmode="tel" placeholder="Phone number"><label>Address</label><input id="custAddress" placeholder="Address"><div class="actions"><button class="btn" onclick="addCustomer()">Save Customer</button></div><div id="customerList" class="list"></div></section>
+<section id="products" class="section"><h2>Products</h2><div class="list" id="productList"></div></section>
+<section id="vehicles" class="section"><h2>Vehicles & Staff</h2><div class="card"><b>Vehicle 1</b><p class="muted">Staff access planned · Tablet 1</p></div><div class="card" style="margin-top:10px"><b>Vehicle 2</b><p class="muted">Staff access planned · Tablet 2</p></div><div class="notice">Vehicle login and live stock sync will be added in the connected build.</div></section>
+<section id="sales" class="section"><h2>New Sale</h2><label>Customer</label><select id="saleCustomer"><option value="">Walk-in customer</option></select><div class="row"><div><label>Product</label><select id="saleProduct"><option>500ml Bottle</option><option>1L Bottle</option><option>2L Bottle</option><option>20L Can</option></select></div><div><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div></div><div class="row"><div><label>Rate (₹)</label><input id="saleRate" type="number" min="0" value="20"></div><div><label>Payment</label><select id="salePayment"><option>Paid</option><option>Unpaid</option><option>Part-paid</option></select></div></div><label>Vehicle</label><select id="saleVehicle"><option>Vehicle 1</option><option>Vehicle 2</option><option>Counter</option></select><div class="actions"><button class="btn" onclick="addSale()">Save Sale</button></div><div id="saleList" class="list"></div></section>
+<section id="stock" class="section"><h2>Stock</h2><div class="notice">Demo stock values only. Vehicle-wise stock assignment and automatic deductions will be enabled in the next build.</div><div class="list" id="stockList"></div></section>
+<section id="ledger" class="section"><h2>Customer Ledger</h2><p class="muted">Sales history is shown in the Sales section in this test preview.</p><div id="ledgerList" class="list"></div></section>
+<section id="reports" class="section"><h2>Reports</h2><div class="card"><div class="muted">Total recorded test sales</div><div class="metric" id="reportSales">₹0</div><p class="muted">Based on entries saved on this device.</p></div></section>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="show('home')"><b>⌂</b>Home</button>
+<button data-page="customers" onclick="show('customers')"><b>♙</b>Customers</button>
+<button data-page="sales" onclick="show('sales')"><b>＋</b>Sales</button>
+<button data-page="stock" onclick="show('stock')"><b>▣</b>Stock</button>
+<button data-page="reports" onclick="show('reports')"><b>▤</b>Reports</button>
+</nav>
+<script>
+const products=['500ml Bottle','1L Bottle','2L Bottle','20L Can'];
+let customers=JSON.parse(localStorage.getItem('aq_customers')||'[]');
+let sales=JSON.parse(localStorage.getItem('aq_sales')||'[]');
+function save(){localStorage.setItem('aq_customers',JSON.stringify(customers));localStorage.setItem('aq_sales',JSON.stringify(sales));render()}
+function show(p){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
+function addCustomer(){let n=custName.value.trim();if(!n){alert('Enter customer name');return}customers.push({name:n,phone:custPhone.value,address:custAddress.value});custName.value=custPhone.value=custAddress.value='';save()}
+function addSale(){let q=Math.max(1,Number(saleQty.value)||1),r=Math.max(0,Number(saleRate.value)||0);sales.unshift({customer:saleCustomer.value||'Walk-in customer',product:saleProduct.value,qty:q,rate:r,total:q*r,payment:salePayment.value,vehicle:saleVehicle.value,date:new Date().toLocaleString()});save();alert('Test sale saved')}
+function render(){
+customerList.innerHTML=customers.map(c=>`<div class="item"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'') } ${esc(c.address||'')}</div></div></div>`).join('')||'<p class="muted">No customers added yet.</p>';
+saleCustomer.innerHTML='<option value="">Walk-in customer</option>'+customers.map(c=>`<option>${esc(c.name)}</option>`).join('');
+productList.innerHTML=products.map(p=>`<div class="item"><b>${p}</b><span class="muted">Active</span></div>`).join('');
+stockList.innerHTML=products.map(p=>`<div class="item"><b>${p}</b><span class="muted">Demo stock: —</span></div>`).join('');
+saleList.innerHTML=sales.map(s=>`<div class="item"><div><b>${esc(s.product)} × ${s.qty}</b><div class="muted">${esc(s.customer)} · ${esc(s.vehicle)} · ${esc(s.payment)}</div><div class="muted">${esc(s.date)}</div></div><b>₹${s.total.toFixed(2)}</b></div>`).join('')||'<p class="muted">No sales recorded yet.</p>';
+ledgerList.innerHTML=sales.map(s=>`<div class="item"><span>${esc(s.customer)}<div class="muted">${esc(s.product)} × ${s.qty}</div></span><b>₹${s.total.toFixed(2)}</b></div>`).join('')||'<p class="muted">No ledger entries yet.</p>';
+let total=sales.reduce((a,s)=>a+s.total,0);salesMetric.textContent='₹'+total.toFixed(2);ordersMetric.textContent=sales.length;reportSales.textContent='₹'+total.toFixed(2);
+}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script></body></html>
