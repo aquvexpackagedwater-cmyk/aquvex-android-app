@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071b3b">
 <meta name="description" content="AQUVEX business manager test app">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>AQUVEX Business</title>
 <style>
 :root{--navy:#071b3b;--blue:#123d75;--aqua:#65d5e8;--gold:#d9b45b;--bg:#f3f6fb;--ink:#17243a}
@@ -19,57 +18,159 @@ h2{font-size:18px;margin:8px 0 14px}.grid{display:grid;grid-template-columns:rep
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--navy);color:white;font-weight:650}.btn.alt{background:#fff;color:var(--navy);border:1px solid #d6dfeb}
 label{display:block;font-size:12px;color:#66758a;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #d6dfeb;border-radius:10px;background:white;font:inherit}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list{margin-top:12px}.item{background:white;border:1px solid #e4eaf2;border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;gap:10px}
-#appMain{display:none}#appNav{display:none}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(145deg,var(--navy),var(--blue))}.login-card{width:100%;max-width:420px;background:white;border-radius:20px;padding:24px;box-shadow:0 18px 50px #0003}.login-card h2{margin:0 0 5px;color:var(--navy)}.login-brand{color:#a47a20;font-weight:800;letter-spacing:2px;margin-bottom:18px}.login-hint{background:#fff8e7;border:1px solid #f0dfb7;border-radius:10px;padding:10px;margin-top:14px;font-size:12px;color:#6f571f}.login-error{color:#b42318;font-size:13px;min-height:18px;margin-top:8px} .logout{float:right;background:transparent;color:white;border:1px solid #ffffff70;border-radius:8px;padding:7px 10px}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
+#appMain,#appNav{display:none}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(145deg,var(--navy),var(--blue))}.login-card{width:100%;max-width:420px;background:white;border-radius:20px;padding:24px;box-shadow:0 18px 50px #0003}.login-card h2{margin:0 0 5px;color:var(--navy)}.login-brand{color:#a47a20;font-weight:800;letter-spacing:2px;margin-bottom:18px}.login-hint{background:#fff8e7;border:1px solid #f0dfb7;border-radius:10px;padding:10px;margin-top:14px;font-size:12px;color:#6f571f}.login-error{color:#b42318;font-size:13px;min-height:18px;margin-top:8px}.logout{float:right;background:transparent;color:white;border:1px solid #ffffff70;border-radius:8px;padding:7px 10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
 nav button{background:none;border:0;color:#6b7890;font-size:10px;display:grid;gap:4px;justify-items:center;padding:4px}nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--blue);font-weight:800}
 .notice{background:#fff8e7;border:1px solid #f0dfb7;color:#6f571f;padding:11px;border-radius:12px;font-size:12px;margin:12px 0}
-</style></head>
+</style>
+</head>
 <body>
-<div id="loginScreen" class="login-wrap"><div class="login-card"><div class="login-brand">AQUVEX</div><h2>Welcome Back</h2><p class="muted">Business Manager · Demo Login</p><label>Login as</label><select id="loginRole" onchange="updateLoginHint()"><option value="admin">Admin</option><option value="staff1">Vehicle Staff 1</option><option value="staff2">Vehicle Staff 2</option></select><label>Username</label><input id="loginUsername" autocomplete="username" placeholder="Enter username"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password"><div class="actions"><button class="btn" style="width:100%" onclick="login()">Login</button></div><div id="loginError" class="login-error"></div><div class="login-hint" id="loginHint">Demo only: admin / 1234</div></div></div><header><button class="logout" onclick="logout()">Logout</button><div class="brand"><div class="mark">A+V</div><div><h1>AQUVEX</h1><small>PURE WATER • BUSINESS MANAGER</small></div></div><div class="sub">Admin Test Preview · Blue & Gold Edition</div></header>
+<div id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <div class="login-brand">AQUVEX</div><h2>Welcome Back</h2><p class="muted">Business Manager · Demo Login</p>
+  <label for="loginRole">Login as</label><select id="loginRole"><option value="admin">Admin</option><option value="staff1">Vehicle Staff 1</option><option value="staff2">Vehicle Staff 2</option></select>
+  <label for="loginUsername">Username</label><input id="loginUsername" autocomplete="username" placeholder="Enter username">
+  <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password">
+  <div class="actions"><button class="btn" id="loginButton" style="width:100%">Login</button></div>
+  <div id="loginError" class="login-error"></div><div class="login-hint" id="loginHint">Demo only: admin / 1234</div>
+ </div>
+</div>
+<header id="appHeader" style="display:none"><button class="logout" id="logoutButton">Logout</button><div class="brand"><div class="mark">A+V</div><div><h1>AQUVEX</h1><small>PURE WATER • BUSINESS MANAGER</small></div></div><div class="sub" id="headerSub">Admin Test Preview · Blue & Gold Edition</div></header>
 <main id="appMain">
 <section id="home" class="section active"><h2>Dashboard</h2><div class="grid">
-<div class="card"><div class="muted">Today's Sales</div><div class="metric" id="salesMetric">₹0</div></div>
+<div class="card"><div class="muted">Today's Sales (test total)</div><div class="metric" id="salesMetric">₹0</div></div>
 <div class="card"><div class="muted">Orders</div><div class="metric" id="ordersMetric">0</div></div>
-<div class="card"><div class="muted">Outstanding</div><div class="metric">₹0</div></div>
+<div class="card"><div class="muted">Outstanding</div><div class="metric" id="outstandingMetric">₹0</div></div>
 <div class="card"><div class="muted">Vehicles</div><div class="metric">2</div></div></div>
-<div class="notice">Test version: entries are saved only in this browser on this device. Cloud sync, staff accounts and real invoice/PDF printing are not connected yet.</div>
-<h2>Quick Actions</h2><div class="actions"><button class="btn" onclick="show('sales')">＋ New Sale</button><button class="btn alt" onclick="show('customers')">＋ Customer</button></div>
-<div class="card"><b class="gold">AQUVEX</b><p class="muted">Essense of purity · 100% Nature</p><p class="muted">Admin mobile test workspace</p></div>
-</section>
-<section id="customers" class="section"><h2>Customers</h2><label>Customer name</label><input id="custName" placeholder="Enter customer name"><label>Phone number</label><input id="custPhone" inputmode="tel" placeholder="Phone number"><label>Address</label><input id="custAddress" placeholder="Address"><div class="actions"><button class="btn" onclick="addCustomer()">Save Customer</button></div><div id="customerList" class="list"></div></section>
+<div class="notice">Test version: entries are saved only in this browser on this device. Cloud sync and real invoice/PDF printing are not connected.</div>
+<h2>Quick Actions</h2><div class="actions"><button class="btn" data-go="sales">＋ New Sale</button><button class="btn alt" data-go="customers">＋ Customer</button></div>
+<div class="card"><b class="gold">AQUVEX</b><p class="muted">Essense of purity · 100% Nature</p><p class="muted">Admin mobile test workspace</p></div></section>
+<section id="customers" class="section"><h2>Customers</h2><label for="custName">Customer name</label><input id="custName" placeholder="Enter customer name"><label for="custPhone">Phone number</label><input id="custPhone" inputmode="tel" placeholder="Phone number"><label for="custAddress">Address</label><input id="custAddress" placeholder="Address"><div class="actions"><button class="btn" id="saveCustomerButton">Save Customer</button></div><div id="customerList" class="list"></div></section>
 <section id="products" class="section"><h2>Products</h2><div class="list" id="productList"></div></section>
-<section id="vehicles" class="section"><h2>Vehicles & Staff</h2><div class="card"><b>Vehicle 1</b><p class="muted">Staff access planned · Tablet 1</p></div><div class="card" style="margin-top:10px"><b>Vehicle 2</b><p class="muted">Staff access planned · Tablet 2</p></div><div class="notice">Vehicle login and live stock sync will be added in the connected build.</div></section>
-<section id="sales" class="section"><h2>New Sale</h2><label>Customer</label><select id="saleCustomer"><option value="">Walk-in customer</option></select><div class="row"><div><label>Product</label><select id="saleProduct"><option>500ml Bottle</option><option>1L Bottle</option><option>2L Bottle</option><option>20L Can</option></select></div><div><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div></div><div class="row"><div><label>Rate (₹)</label><input id="saleRate" type="number" min="0" value="20"></div><div><label>Payment</label><select id="salePayment"><option>Paid</option><option>Unpaid</option><option>Part-paid</option></select></div></div><label>Vehicle</label><select id="saleVehicle"><option>Vehicle 1</option><option>Vehicle 2</option><option>Counter</option></select><div class="actions"><button class="btn" onclick="addSale()">Save Sale</button></div><div id="saleList" class="list"></div></section>
-<section id="stock" class="section"><h2>Stock Management</h2><div class="card"><b>Add New Stock</b><label>Product</label><select id="stockProduct"><option>500ml Bottle</option><option>1L Bottle</option><option>2L Bottle</option><option>20L Can</option></select><label>Quantity to add</label><input id="stockQty" type="number" min="1" step="1" placeholder="Enter quantity"><div class="actions"><button class="btn" onclick="addStock()">＋ Add Stock</button></div></div><div class="notice">Demo stock is saved only on this device. This is a test feature, not cloud-synced.</div><h2>Available Stock</h2><div class="list" id="stockList"></div></section>
-<section id="ledger" class="section"><h2>Customer Ledger</h2><p class="muted">Sales history is shown in the Sales section in this test preview.</p><div id="ledgerList" class="list"></div></section>
+<section id="vehicles" class="section"><h2>Vehicles & Staff</h2><div class="card"><b>Vehicle 1</b><p class="muted">Vehicle Staff 1</p></div><div class="card" style="margin-top:10px"><b>Vehicle 2</b><p class="muted">Vehicle Staff 2</p></div></section>
+<section id="sales" class="section"><h2>New Sale</h2><label for="saleCustomer">Customer</label><select id="saleCustomer"><option value="">Walk-in customer</option></select><div class="row"><div><label for="saleProduct">Product</label><select id="saleProduct"><option>500ml Bottle</option><option>1L Bottle</option><option>2L Bottle</option><option>20L Can</option></select></div><div><label for="saleQty">Quantity</label><input id="saleQty" type="number" min="1" value="1"></div></div><div class="row"><div><label for="saleRate">Rate (₹)</label><input id="saleRate" type="number" min="0" value="20"></div><div><label for="salePayment">Payment</label><select id="salePayment"><option>Paid</option><option>Unpaid</option><option>Part-paid</option></select></div></div><label for="saleVehicle">Vehicle</label><select id="saleVehicle"><option>Vehicle 1</option><option>Vehicle 2</option><option>Counter</option></select><div class="actions"><button class="btn" id="saveSaleButton">Save Sale</button></div><div id="saleList" class="list"></div></section>
+<section id="stock" class="section"><h2>Stock Management</h2><div class="card"><b>Add New Stock</b><label for="stockProduct">Product</label><select id="stockProduct"><option>500ml Bottle</option><option>1L Bottle</option><option>2L Bottle</option><option>20L Can</option></select><label for="stockQty">Quantity to add</label><input id="stockQty" type="number" min="1" step="1" placeholder="Enter quantity"><div class="actions"><button class="btn" id="addStockButton">＋ Add Stock</button></div></div><div class="notice">Demo stock is saved only on this device. This is a test feature, not cloud-synced.</div><h2>Available Stock</h2><div class="list" id="stockList"></div></section>
+<section id="ledger" class="section"><h2>Customer Ledger</h2><p class="muted">Sales history is shown below.</p><div id="ledgerList" class="list"></div></section>
 <section id="reports" class="section"><h2>Reports</h2><div class="card"><div class="muted">Total recorded test sales</div><div class="metric" id="reportSales">₹0</div><p class="muted">Based on entries saved on this device.</p></div></section>
 </main>
 <nav id="appNav">
-<button class="active" data-page="home" onclick="show('home')"><b>⌂</b>Home</button>
-<button data-page="customers" onclick="show('customers')"><b>♙</b>Customers</button>
-<button data-page="sales" onclick="show('sales')"><b>＋</b>Sales</button>
-<button data-page="stock" onclick="show('stock')"><b>▣</b>Stock</button>
-<button data-page="reports" onclick="show('reports')"><b>▤</b>Reports</button>
+<button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="customers"><b>♙</b>Customers</button><button data-page="sales"><b>＋</b>Sales</button><button data-page="stock"><b>▣</b>Stock</button><button data-page="reports"><b>▤</b>Reports</button>
 </nav>
 <script>
-const products=['500ml Bottle','1L Bottle','2L Bottle','20L Can'];
-let customers=JSON.parse(localStorage.getItem('aq_customers')||'[]');
-let sales=JSON.parse(localStorage.getItem('aq_sales')||'[]');
-let stock=JSON.parse(localStorage.getItem('aq_stock')||'{}');
-function save(){localStorage.setItem('aq_customers',JSON.stringify(customers));localStorage.setItem('aq_sales',JSON.stringify(sales));localStorage.setItem('aq_stock',JSON.stringify(stock));render()}
-function addStock(){const p=stockProduct.value;const q=Math.floor(Number(stockQty.value));if(!Number.isFinite(q)||q<1){alert('Please enter a quantity greater than zero');return}stock[p]=(Number(stock[p])||0)+q;stockQty.value='';save();alert(q+' units added to '+p)}
-let currentRole=null;\nfunction updateLoginHint(){const r=loginRole.value;loginHint.textContent=r==="admin"?"Demo only: admin / 1234":r==="staff1"?"Demo only: vehicle1 / 1234":"Demo only: vehicle2 / 1234";loginError.textContent=""}\nfunction login(){const r=loginRole.value,u=loginUsername.value.trim().toLowerCase(),p=loginPassword.value;const users={admin:{u:"admin",p:"1234"},staff1:{u:"vehicle1",p:"1234"},staff2:{u:"vehicle2",p:"1234"}};if(u!==users[r].u||p!==users[r].p){loginError.textContent="Incorrect username or password.";return}currentRole=r;loginScreen.style.display="none";appMain.style.display="block";appNav.style.display="flex";document.querySelectorAll("[data-page]").forEach(b=>{b.style.display=(r==="admin"||["home","sales","stock"].includes(b.dataset.page))?"grid":"none"});const staffVehicle=r==="staff1"?"Vehicle 1":r==="staff2"?"Vehicle 2":null;if(staffVehicle){saleVehicle.value=staffVehicle;saleVehicle.disabled=true}else{saleVehicle.disabled=false}show("home");header.querySelector(".sub").textContent=(r==="admin"?"Admin":"Staff · "+staffVehicle)+" · Demo Preview"}\nfunction logout(){currentRole=null;appMain.style.display="none";appNav.style.display="none";loginScreen.style.display="grid";loginPassword.value="";loginError.textContent="";header.querySelector(".sub").textContent="Admin Test Preview · Blue & Gold Edition"}\nfunction show(p){if(!currentRole)return;if(currentRole!=="admin"&&!["home","sales","stock"].includes(p))p="home";document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
-function addCustomer(){let n=custName.value.trim();if(!n){alert('Enter customer name');return}customers.push({name:n,phone:custPhone.value,address:custAddress.value});custName.value=custPhone.value=custAddress.value='';save()}
-function addSale(){let q=Math.max(1,Number(saleQty.value)||1),r=Math.max(0,Number(saleRate.value)||0);sales.unshift({customer:saleCustomer.value||'Walk-in customer',product:saleProduct.value,qty:q,rate:r,total:q*r,payment:salePayment.value,vehicle:saleVehicle.value,date:new Date().toLocaleString()});save();alert('Test sale saved')}
-function render(){
-customerList.innerHTML=customers.map(c=>`<div class="item"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'') } ${esc(c.address||'')}</div></div></div>`).join('')||'<p class="muted">No customers added yet.</p>';
-saleCustomer.innerHTML='<option value="">Walk-in customer</option>'+customers.map(c=>`<option>${esc(c.name)}</option>`).join('');
-productList.innerHTML=products.map(p=>`<div class="item"><b>${p}</b><span class="muted">Active</span></div>`).join('');
-stockList.innerHTML=products.map(p=>`<div class="item"><b>${p}</b><b>${Number(stock[p])||0} units</b></div>`).join('');
-saleList.innerHTML=sales.map(s=>`<div class="item"><div><b>${esc(s.product)} × ${s.qty}</b><div class="muted">${esc(s.customer)} · ${esc(s.vehicle)} · ${esc(s.payment)}</div><div class="muted">${esc(s.date)}</div></div><b>₹${s.total.toFixed(2)}</b></div>`).join('')||'<p class="muted">No sales recorded yet.</p>';
-ledgerList.innerHTML=sales.map(s=>`<div class="item"><span>${esc(s.customer)}<div class="muted">${esc(s.product)} × ${s.qty}</div></span><b>₹${s.total.toFixed(2)}</b></div>`).join('')||'<p class="muted">No ledger entries yet.</p>';
-let total=sales.reduce((a,s)=>a+s.total,0);salesMetric.textContent='₹'+total.toFixed(2);ordersMetric.textContent=sales.length;reportSales.textContent='₹'+total.toFixed(2);
+"use strict";
+const $ = id => document.getElementById(id);
+const products = ["500ml Bottle","1L Bottle","2L Bottle","20L Can"];
+let customers = readStore("aq_customers", []);
+let sales = readStore("aq_sales", []);
+let stock = readStore("aq_stock", {});
+let currentRole = null;
+
+function readStore(key, fallback) {
+  try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+  catch (e) { return fallback; }
 }
-function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist() {
+  localStorage.setItem("aq_customers", JSON.stringify(customers));
+  localStorage.setItem("aq_sales", JSON.stringify(sales));
+  localStorage.setItem("aq_stock", JSON.stringify(stock));
+  render();
+}
+function updateLoginHint() {
+  const role = $("loginRole").value;
+  $("loginHint").textContent = role === "admin" ? "Demo only: admin / 1234" : role === "staff1" ? "Demo only: vehicle1 / 1234" : "Demo only: vehicle2 / 1234";
+  $("loginError").textContent = "";
+}
+function login() {
+  const role = $("loginRole").value;
+  const username = $("loginUsername").value.trim().toLowerCase();
+  const password = $("loginPassword").value;
+  const users = {
+    admin: { username: "admin", password: "1234" },
+    staff1: { username: "vehicle1", password: "1234" },
+    staff2: { username: "vehicle2", password: "1234" }
+  };
+  if (username !== users[role].username || password !== users[role].password) {
+    $("loginError").textContent = "Incorrect username or password.";
+    return;
+  }
+  currentRole = role;
+  $("loginScreen").style.display = "none";
+  $("appHeader").style.display = "block";
+  $("appMain").style.display = "block";
+  $("appNav").style.display = "flex";
+  document.querySelectorAll("[data-page]").forEach(button => {
+    const page = button.dataset.page;
+    button.style.display = role === "admin" || ["home","sales","stock"].includes(page) ? "grid" : "none";
+  });
+  const vehicle = role === "staff1" ? "Vehicle 1" : role === "staff2" ? "Vehicle 2" : null;
+  $("saleVehicle").disabled = !!vehicle;
+  if (vehicle) $("saleVehicle").value = vehicle;
+  $("headerSub").textContent = role === "admin" ? "Admin · Demo Preview" : "Staff · " + vehicle + " · Demo Preview";
+  showPage("home");
+}
+function logout() {
+  currentRole = null;
+  $("appHeader").style.display = "none";
+  $("appMain").style.display = "none";
+  $("appNav").style.display = "none";
+  $("loginScreen").style.display = "grid";
+  $("loginPassword").value = "";
+  $("loginError").textContent = "";
+}
+function showPage(page) {
+  if (!currentRole) return;
+  if (currentRole !== "admin" && !["home","sales","stock"].includes(page)) page = "home";
+  document.querySelectorAll(".section").forEach(section => section.classList.toggle("active", section.id === page));
+  document.querySelectorAll("nav button").forEach(button => button.classList.toggle("active", button.dataset.page === page));
+  render();
+}
+function addCustomer() {
+  const name = $("custName").value.trim();
+  if (!name) { alert("Enter customer name"); return; }
+  customers.push({name, phone:$("custPhone").value.trim(), address:$("custAddress").value.trim()});
+  $("custName").value = $("custPhone").value = $("custAddress").value = "";
+  persist();
+}
+function addStock() {
+  const product = $("stockProduct").value;
+  const quantity = Math.floor(Number($("stockQty").value));
+  if (!Number.isFinite(quantity) || quantity < 1) { alert("Please enter a quantity greater than zero"); return; }
+  stock[product] = (Number(stock[product]) || 0) + quantity;
+  $("stockQty").value = "";
+  persist();
+  alert(quantity + " units added to " + product);
+}
+function addSale() {
+  const quantity = Math.max(1, Number($("saleQty").value) || 1);
+  const rate = Math.max(0, Number($("saleRate").value) || 0);
+  sales.unshift({customer:$("saleCustomer").value || "Walk-in customer", product:$("saleProduct").value, qty:quantity, rate, total:quantity*rate, payment:$("salePayment").value, vehicle:$("saleVehicle").value, date:new Date().toLocaleString()});
+  persist();
+  alert("Test sale saved");
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function render() {
+  $("customerList").innerHTML = customers.map(customer => `<div class="item"><div><b>${escapeHTML(customer.name)}</b><div class="muted">${escapeHTML(customer.phone || "")} ${escapeHTML(customer.address || "")}</div></div></div>`).join("") || '<p class="muted">No customers added yet.</p>';
+  $("saleCustomer").innerHTML = '<option value="">Walk-in customer</option>' + customers.map(customer => `<option>${escapeHTML(customer.name)}</option>`).join("");
+  $("productList").innerHTML = products.map(product => `<div class="item"><b>${product}</b><span class="muted">Active</span></div>`).join("");
+  $("stockList").innerHTML = products.map(product => `<div class="item"><b>${product}</b><b>${Number(stock[product]) || 0} units</b></div>`).join("");
+  $("saleList").innerHTML = sales.map(sale => `<div class="item"><div><b>${escapeHTML(sale.product)} × ${sale.qty}</b><div class="muted">${escapeHTML(sale.customer)} · ${escapeHTML(sale.vehicle)} · ${escapeHTML(sale.payment)}</div><div class="muted">${escapeHTML(sale.date)}</div></div><b>₹${Number(sale.total).toFixed(2)}</b></div>`).join("") || '<p class="muted">No sales recorded yet.</p>';
+  $("ledgerList").innerHTML = sales.map(sale => `<div class="item"><span>${escapeHTML(sale.customer)}<div class="muted">${escapeHTML(sale.product)} × ${sale.qty}</div></span><b>₹${Number(sale.total).toFixed(2)}</b></div>`).join("") || '<p class="muted">No ledger entries yet.</p>';
+  const total = sales.reduce((sum, sale) => sum + Number(sale.total || 0), 0);
+  $("salesMetric").textContent = "₹" + total.toFixed(2);
+  $("ordersMetric").textContent = sales.length;
+  $("reportSales").textContent = "₹" + total.toFixed(2);
+}
+$("loginRole").addEventListener("change", updateLoginHint);
+$("loginButton").addEventListener("click", login);
+$("logoutButton").addEventListener("click", logout);
+$("saveCustomerButton").addEventListener("click", addCustomer);
+$("addStockButton").addEventListener("click", addStock);
+$("saveSaleButton").addEventListener("click", addSale);
+document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.go)));
 render();
-</script><script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
-</body></html>
+</script>
+</body>
+</html>
