@@ -70,10 +70,17 @@ function readStore(key, fallback) {
   catch (e) { return fallback; }
 }
 function persist() {
-  localStorage.setItem("aq_customers", JSON.stringify(customers));
-  localStorage.setItem("aq_sales", JSON.stringify(sales));
-  localStorage.setItem("aq_stock", JSON.stringify(stock));
-  render();
+  try {
+    localStorage.setItem("aq_customers", JSON.stringify(customers));
+    localStorage.setItem("aq_sales", JSON.stringify(sales));
+    localStorage.setItem("aq_stock", JSON.stringify(stock));
+    render();
+    return true;
+  } catch (error) {
+    alert("Save failed. Please check your device storage and try again.");
+    console.error("AQUVEX save error:", error);
+    return false;
+  }
 }
 function updateLoginHint() {
   const role = $("loginRole").value;
@@ -133,11 +140,20 @@ function addCustomer() {
 }
 function addStock() {
   const product = $("stockProduct").value;
-  const quantity = Math.floor(Number($("stockQty").value));
-  if (!Number.isFinite(quantity) || quantity < 1) { alert("Please enter a quantity greater than zero"); return; }
-  stock[product] = (Number(stock[product]) || 0) + quantity;
+  const rawQuantity = $("stockQty").value.trim();
+  const quantity = Number(rawQuantity);
+  if (rawQuantity === "" || !Number.isSafeInteger(quantity) || quantity < 1) {
+    alert("Please enter a whole quantity greater than zero");
+    $("stockQty").focus();
+    return;
+  }
+  const previousQuantity = Number(stock[product]) || 0;
+  stock[product] = previousQuantity + quantity;
+  if (!persist()) {
+    stock[product] = previousQuantity;
+    return;
+  }
   $("stockQty").value = "";
-  persist();
   alert(quantity + " units added to " + product);
 }
 function addSale() {
