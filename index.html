@@ -159,19 +159,21 @@ function addStock() {
 function addSale() {
   const quantity = Math.max(1, Number($("saleQty").value) || 1);
   const rate = Math.max(0, Number($("saleRate").value) || 0);
-  sales.unshift({customer:$("saleCustomer").value || "Walk-in customer", product:$("saleProduct").value, qty:quantity, rate, total:quantity*rate, payment:$("salePayment").value, vehicle:$("saleVehicle").value, date:new Date().toLocaleString()});
+  const selectedCustomer = $("saleCustomer").value;
+  const customer = selectedCustomer === "" ? null : customers[Number(selectedCustomer)];
+  sales.unshift({customer:customer ? customer.name : "Walk-in customer", phone:customer ? (customer.phone || "") : "", product:$("saleProduct").value, qty:quantity, rate, total:quantity*rate, payment:$("salePayment").value, vehicle:$("saleVehicle").value, date:new Date().toLocaleString()});
   persist();
-  alert("Test sale saved");
+  alert(customer && customer.phone ? "Sale saved. Use the WhatsApp button in Sales to send the order message." : "Sale saved. Add a customer phone number to send a WhatsApp order message.");
 }
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function render() {
   $("customerList").innerHTML = customers.map(customer => `<div class="item"><div><b>${escapeHTML(customer.name)}</b><div class="muted">${escapeHTML(customer.phone || "")} ${escapeHTML(customer.address || "")}</div></div></div>`).join("") || '<p class="muted">No customers added yet.</p>';
-  $("saleCustomer").innerHTML = '<option value="">Walk-in customer</option>' + customers.map(customer => `<option>${escapeHTML(customer.name)}</option>`).join("");
+  $("saleCustomer").innerHTML = '<option value="">Walk-in customer</option>' + customers.map((customer, index) => `<option value="${index}">${escapeHTML(customer.name)}</option>`).join("");
   $("productList").innerHTML = products.map(product => `<div class="item"><b>${product}</b><span class="muted">Active</span></div>`).join("");
   $("stockList").innerHTML = products.map(product => `<div class="item"><b>${product}</b><b>${Number(stock[product]) || 0} units</b></div>`).join("");
-  $("saleList").innerHTML = sales.map(sale => `<div class="item"><div><b>${escapeHTML(sale.product)} × ${sale.qty}</b><div class="muted">${escapeHTML(sale.customer)} · ${escapeHTML(sale.vehicle)} · ${escapeHTML(sale.payment)}</div><div class="muted">${escapeHTML(sale.date)}</div></div><b>₹${Number(sale.total).toFixed(2)}</b></div>`).join("") || '<p class="muted">No sales recorded yet.</p>';
+  $("saleList").innerHTML = sales.map((sale, index) => `<div class="item"><div><b>${escapeHTML(sale.product)} × ${sale.qty}</b><div class="muted">${escapeHTML(sale.customer)} · ${escapeHTML(sale.vehicle)} · ${escapeHTML(sale.payment)}</div><div class="muted">${escapeHTML(sale.date)}</div>${sale.phone ? `<button class="btn alt" data-whatsapp="${index}" style="margin-top:8px">Send WhatsApp Order</button>` : '<div class="muted">No customer phone saved</div>'}</div><b>₹${Number(sale.total).toFixed(2)}</b></div>`).join("") || '<p class="muted">No sales recorded yet.</p>';
   $("ledgerList").innerHTML = sales.map(sale => `<div class="item"><span>${escapeHTML(sale.customer)}<div class="muted">${escapeHTML(sale.product)} × ${sale.qty}</div></span><b>₹${Number(sale.total).toFixed(2)}</b></div>`).join("") || '<p class="muted">No ledger entries yet.</p>';
   const total = sales.reduce((sum, sale) => sum + Number(sale.total || 0), 0);
   $("salesMetric").textContent = "₹" + total.toFixed(2);
@@ -184,6 +186,16 @@ $("logoutButton").addEventListener("click", logout);
 $("saveCustomerButton").addEventListener("click", addCustomer);
 $("addStockButton").addEventListener("click", addStock);
 $("saveSaleButton").addEventListener("click", addSale);
+$("saleList").addEventListener("click", event => {
+  const button = event.target.closest("[data-whatsapp]");
+  if (!button) return;
+  const sale = sales[Number(button.dataset.whatsapp)];
+  if (!sale || !sale.phone) { alert("Customer phone number not found."); return; }
+  let phone = sale.phone.replace(/\\D/g, "");
+  if (phone.length === 10) phone = "91" + phone;
+  const message = `Hello ${sale.customer}, your AQUVEX order is confirmed.\\nOrder: ${sale.product} × ${sale.qty}\\nAmount: ₹${Number(sale.total).toFixed(2)}\\nPayment: ${sale.payment}\\nThank you for choosing AQUVEX!`;
+  window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message), "_blank");
+});
 document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.go)));
 render();
