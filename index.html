@@ -69,12 +69,58 @@ async function addCustomer(){
  const {error}=await db.from('customers').insert({name,phone:$('cphone').value.trim(),address:$('caddress').value.trim()});
  if(error)return alert(error.message);await loadData();page('customers');
 }
+
 async function addSale(){
- const sel=$('scustomer'),id=sel.value;if(!id)return alert('Select customer');
- const qty=Number($('sqty').value),rate=Number($('srate').value);if(qty<=0||rate<0)return alert('Enter valid quantity and rate');
- const {error}=await db.from('sales').insert({customer_id:Number(id),customer_name:sel.options[sel.selectedIndex].text,product_name:$('sproduct').value,quantity:qty,rate,total:qty*rate,payment:$('spayment').value,vehicle:$('svehicle').value||'Counter'});
- if(error)return alert(error.message);await loadData();page('ledger');alert('Sale saved');
+ const sel=$('scustomer'),id=sel.value;
+ if(!id)return alert('Select customer');
+
+ const productName=$('sproduct').value;
+ const product=products.find(p=>p.name===productName);
+ if(!product)return alert('Product not found');
+
+ const qty=Number($('sqty').value);
+ const rate=Number($('srate').value);
+
+ if(!Number.isFinite(qty)||qty<=0||!Number.isFinite(rate)||rate<0)
+ return alert('Enter valid quantity and rate');
+
+ const {data:st,error:se}=await db.from('stock')
+ .select('*').eq('product_id',product.id).maybeSingle();
+
+ if(se)return alert(se.message);
+ if(!st)return alert('No stock available for this product');
+
+ const oldQty=Number(st.quantity);
+ if(oldQty<qty)return alert('Insufficient stock! Available: '+oldQty);
+
+ const {error:ue}=await db.from('stock')
+ .update({quantity:oldQty-qty}).eq('id',st.id);
+
+ if(ue)return alert(ue.message);
+
+ const {error}=await db.from('sales').insert({
+  customer_id:Number(id),
+  customer_name:sel.options[sel.selectedIndex].text,
+  product_name:productName,
+  quantity:qty,
+  rate,
+  total:qty*rate,
+  payment:$('spayment').value,
+  vehicle:$('svehicle').value||'Counter'
+ });
+
+ if(error){
+  const {error:re}=await db.from('stock')
+   .update({quantity:oldQty}).eq('id',st.id);
+  if(re)return alert('Sale failed and stock restoration failed: '+re.message);
+  return alert('Sale failed: '+error.message);
+ }
+
+ await loadData();
+ page('ledger');
+ alert('Sale saved and stock updated!');
 }
+ 
 async function addStock(){
  const product_id=Number($('stproduct').value),quantity=Number($('stqty').value);if(!product_id||quantity<=0)return alert('Enter valid stock quantity');
  let {data,error}=await db.from('stock').select('*').eq('product_id',product_id).maybeSingle();
